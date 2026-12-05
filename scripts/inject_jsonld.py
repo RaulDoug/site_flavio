@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 HTML_PATH = ROOT / "index.html"
 
-DOMAIN = "https://www.SEU-DOMINIO.com.br"
+DOMAIN = "https://drflaviosaraiva.com.br"
 
 faq_data = [
     (

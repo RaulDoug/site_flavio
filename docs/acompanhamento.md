@@ -106,6 +106,10 @@ site_flavio/
 
 
 
+├── .github/workflows/pages.yml          # Deploy do GitHub Pages só com arquivos públicos (sem docs/, scripts/, _originais)
+
+
+
 ├── .codex/                               # Configurações auxiliares de agentes
 
 
@@ -2066,6 +2070,25 @@ site_flavio/
   - `js/main.js`
   - `docs/acompanhamento.md`
 
+### [2026-12-05] — Etapa 18: Validação de SEO e Definição da URL Canônica (`https://drflaviosaraiva.com.br`)
+- **Diagnóstico:** o site já estava publicado no GitHub Pages (`CNAME` = `drflaviosaraiva.com.br`), mas canonical, `og:url`, `og:image`, `twitter:image`, JSON-LD (`@id`/`url`), `sitemap.xml`, `robots.txt` (`Sitemap:`) e `llms.txt` ainda apontavam para o placeholder `https://www.SEU-DOMINIO.com.br`.
+- **Decisão:** URL canônica **sem www e com HTTPS** (`https://drflaviosaraiva.com.br/`), pois o servidor responde 200 no apex e redireciona (301) `http://` e `https://www.` para ele. A canonical concorda com o redirecionamento real.
+- **O que foi feito:**
+  1. Executado `python scripts/set_domain.py https://drflaviosaraiva.com.br` (35 substituições + regeneração do JSON-LD via `inject_jsonld.py`). Obs.: no Windows o script precisa de `PYTHONIOENCODING=utf-8` (o print com "✓" quebra no console cp1252).
+  2. Removidos os comentários `TODO`/`PENDENTE` de domínio em `index.html`, `robots.txt`, `sitemap.xml` e `llms.txt`.
+  3. Validado com `scripts/test_seo.py` (assets, XML do sitemap, robots, JSON-LD com 7 entidades, `alt` em 21 imagens): tudo passou.
+- **Skills utilizadas:** nenhuma de design (tarefa técnica de SEO).
+- **Arquivos modificados:** `index.html`, `robots.txt`, `sitemap.xml`, `llms.txt`, `scripts/inject_jsonld.py`, `docs/acompanhamento.md`.
+
+### [2026-12-05] — Etapa 19: GitHub Pages sem a pasta `docs/`
+- **Motivo:** o Pages publicava o repositório inteiro, então `https://drflaviosaraiva.com.br/docs/...` (e também `scripts/`, `.agents/`, `assets/_originais/`) ficava acessível. O `robots.txt` só pede para não indexar, não bloqueia o acesso.
+- **O que foi feito:** criado `.github/workflows/pages.yml`, que monta `_site/` só com `index.html`, `CNAME`, `favicon.ico`, `site.webmanifest`, `robots.txt`, `sitemap.xml`, `llms.txt`, `css/`, `js/` e `assets/` (sem `assets/_originais/`) e publica via `actions/deploy-pages`. A pasta `docs/` continua no repositório.
+- **Validação:** build simulado localmente; todos os arquivos referenciados por HTML/CSS/JS/manifest existem em `_site/` e `docs/` não está nele.
+- **Ação manual necessária:** em GitHub → Settings → Pages → Build and deployment → Source, trocar para **"GitHub Actions"**.
+- **Atenção:** quando um arquivo público novo for criado na raiz, ele precisa entrar na lista do `cp` no workflow.
+- **Skills utilizadas:** nenhuma de design (tarefa de infraestrutura).
+- **Arquivos criados/modificados:** `.github/workflows/pages.yml`, `docs/acompanhamento.md`.
+
 ---
 
 ## 5. Próximas Etapas Previstas (Lapidação Seção por Seção)
@@ -2084,7 +2107,8 @@ site_flavio/
 
 
 
-- [ ] **Definir o domínio de produção** e substituir `https://www.SEU-DOMINIO.com.br` em `robots.txt`, `sitemap.xml` e `llms.txt`.
+- [x] **Definir o domínio de produção** — `https://drflaviosaraiva.com.br` aplicado em todos os arquivos de SEO (Etapa 18).
+- [ ] Após o deploy: enviar `https://drflaviosaraiva.com.br/sitemap.xml` no Google Search Console e conferir a "URL canônica selecionada pelo Google" na Inspeção de URL.
 
 
 

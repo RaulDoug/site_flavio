@@ -1,9 +1,7 @@
 # =============================================================================
 # robots.txt — Dr. Flávio Saraiva Odontologia
 # -----------------------------------------------------------------------------
-# ⚠️ PENDENTE: o domínio de produção ainda não foi definido.
-#    Quando definir, execute na raiz do projeto:
-#        python scripts/set_domain.py https://www.SEU-DOMINIO-REAL.com.br
+# Domínio canônico: https://drflaviosaraiva.com.br (sem www)
 #    Ele atualiza robots.txt, sitemap.xml, llms.txt, index.html e webmanifest.
 #
 # ⚠️ Este arquivo só funciona na RAIZ do domínio (ex.: https://dominio.com.br/robots.txt).
@@ -49,5 +47,4 @@ Disallow: /skills-lock.json
 Allow: /
 
 # --- Mapa do site ------------------------------------------------------------
-# TODO: trocar pelo domínio real quando definido (python scripts/set_domain.py)
-Sitemap: https://www.SEU-DOMINIO.com.br/sitemap.xml
+Sitemap: https://drflaviosaraiva.com.br/sitemap.xml
